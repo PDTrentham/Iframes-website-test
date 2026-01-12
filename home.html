@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .iframe-container{
+         position: relative;
+         width: 100%;
+         height: 0;
+         padding-bottom: 56.25%; /* for a 16:9 aspect ratio */
+         margin: 2rem 0;
+         overflow: hidden;
+         border-radius: 8px;
+         box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .iframe-container iframe {
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         border: none;
+        }
+
+        /*adjustments */
+        @media (max-width: 768px) {
+         .iframe-container{
+            padding-bottom: 75%; /*~aspect ratio change for mobile */
+         }
+        }
+
+      
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Location</title>
+</head>
+<body>
+    <header>
+        <h1>Visit Our Zoo</h1>
+        <p>Find us here!</p>
+    </header>
+    <main>
+        <section>
+            <h2>Our location</h2>
+            <div>
+         <!--Inserted page content from google maps-->
+              <iframe src="https://www.google.com/maps/embed?pb=YOUR_MAP_EMBED_CODE"
+                title="Google Maps Location"
+                width="600"
+                height="450"
+                loading="lazy"
+                allowfullscreen=""
+                referrerpolicy="no-referrer-when-downgrade"
+                sandbox="allow-scripts allow-same-origin allow-popups">
+                <p>Your browser does not support iframes. Please visit our <a href="location-link">Location page</a>.</p>
+                
+              </iframe>
+           <div class="iframe-controls">
+             <button onclick="reloadFrame()">Reload Content</button>
+             <button onClick="toggleFullscreen()">Fullscreen</button>
+           </div>
+        </div>
+        </section>
+        <aside>
+          <h3>Open Hours</h3>
+          <ul>
+            <li>Monday - Friday: 10am - 6pm</li>
+            <li>Saturday: 10am - 7pm</li>
+            <li>Sunday 10am - 4pm</li>
+          </ul>
+        </aside>
+    </main>
+   <footer>
+    <p>&copy; 2026 Zoo. All rights reserved.</p>
+   </footer>
+</body>
+<script>
+    function reloadFrame() {
+        const frame = document.querySelector('iframe');
+        frame.scr = frame.src;
+    }
+
+    function toggleFullscreen() {
+        const frame = document.querySelector('iframe');
+        if (frame.requestFullscreen) {
+            frame.requestFullscreen();
+        }
+    }
+</script>
+</html>
